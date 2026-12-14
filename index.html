@@ -1,0 +1,2420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>微观大冒险：苯酚与溴水的闪电取代</title>
+  <style>
+    /* =========================================================================
+       1. 淡雅清爽学术教学风设计系统（零外部依赖，适配手机/电脑/投影仪）
+    ========================================================================= */
+    :root {
+      --bg-page: #f5f7fa;
+      --bg-card: #ffffff;
+      --bg-soft: #f8fafc;
+      --bg-stage: #172033;
+      --text-main: #1e293b;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --indigo: #4f46e5;
+      --indigo-dark: #4338ca;
+      --indigo-light: #eef2ff;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-light: #f0fdfa;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --border: #e2e8f0;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 10px 28px -8px rgba(30, 41, 59, 0.08);
+      --shadow-btn: 0 6px 16px -4px rgba(79, 70, 229, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, #f8fafc 0%, #f1f5f9 50%, #f0fdfa 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* 顶部常驻状态栏 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--indigo), var(--teal));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .room-pill {
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      background: var(--indigo-light);
+      color: var(--indigo-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #c7d2fe;
+    }
+
+    /* 5关进度指示器 */
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 3px;
+    }
+
+    .step-dot {
+      width: 22px;
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      transition: all 0.3s;
+    }
+
+    .step-dot.done { background: var(--teal); }
+    .step-dot.active { background: var(--indigo); width: 32px; }
+
+    .step-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--indigo-dark);
+      margin-left: 4px;
+    }
+
+    /* 模式切换 */
+    .mode-switch {
+      display: flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--indigo-dark);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .status-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .stat-score {
+      color: var(--indigo);
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      padding: 6px 11px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+
+    /* 顶部已交卷横幅 */
+    .lock-banner {
+      background: #ecfdf5;
+      border-bottom: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* 主容器 */
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 18px 14px 36px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .card { padding: 28px 32px; }
+    }
+
+    /* 标签与排版 */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--indigo-light);
+      color: var(--indigo-dark);
+    }
+
+    .tag-teal { background: var(--teal-light); color: var(--teal-dark); border: 1px solid #99f6e4; }
+    .tag-amber { background: var(--amber-light); color: #92400e; border: 1px solid #fde68a; }
+
+    .h1 {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+      margin: 8px 0;
+    }
+
+    @media (min-width: 640px) { .h1 { font-size: 30px; } }
+
+    .h2 {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text-main);
+      margin: 6px 0 8px;
+    }
+
+    .lead { font-size: 14px; color: var(--text-sub); }
+    @media (min-width: 640px) { .lead { font-size: 15px; } }
+
+    /* 按钮 */
+    .btn {
+      border: none;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 15px;
+      padding: 12px 22px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo-dark) 100%);
+      color: #ffffff;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.45);
+    }
+
+    .btn-teal {
+      background: linear-gradient(135deg, #14b8a6 0%, var(--teal-dark) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(13, 148, 136, 0.38);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b 0%, var(--amber) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(217, 119, 6, 0.36);
+    }
+
+    .btn-soft {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-soft:hover:not(:disabled) { background: #e2e8f0; }
+
+    .btn-danger-soft {
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-full { width: 100%; }
+
+    /* 网格 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: 7fr 5fr; }
+      .grid-2-eq { grid-template-columns: 1fr 1fr; }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) { .grid-5 { grid-template-columns: repeat(5, 1fr); } }
+
+    /* 微观实验舞台（深靛青底，高对比度衬托分子与电子云） */
+    .stage-box {
+      background: radial-gradient(circle at 50% 35%, #233252 0%, var(--bg-stage) 100%);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 2px solid #2d3e63;
+      color: #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-panel {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .info-panel-indigo { background: var(--indigo-light); border-color: #c7d2fe; }
+    .info-panel-teal { background: var(--teal-light); border-color: #99f6e4; }
+    .info-panel-amber { background: var(--amber-light); border-color: #fde68a; }
+
+    /* 表单 */
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    .input-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--indigo-dark);
+    }
+
+    /* 滑块 */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #14b8a6 0%, #f59e0b 100%);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--indigo);
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    /* 选项按钮 */
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .opt-btn:hover:not(:disabled) { border-color: var(--indigo); background: var(--indigo-light); }
+    .opt-btn.correct { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+    .opt-btn.wrong { background: var(--danger-light); border-color: #ef4444; color: #991b1b; }
+
+    /* 方程式拼图 */
+    .eq-bar {
+      background: #ffffff;
+      border: 2px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 16px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .eq-slot {
+      min-width: 52px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
+      color: #64748b;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .eq-slot.active {
+      border-style: solid;
+      border-color: var(--indigo);
+      background: var(--indigo-light);
+      color: var(--indigo-dark);
+    }
+
+    .eq-slot.filled {
+      border-style: solid;
+      border-color: var(--teal);
+      background: var(--teal-light);
+      color: var(--teal-dark);
+    }
+
+    /* 动画 */
+    @keyframes popIn {
+      0% { transform: scale(0.94); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .anim-pop { animation: popIn 0.28s ease-out forwards; }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .anim-float { animation: floatY 3.2s ease-in-out infinite; }
+
+    @keyframes pulseTeal {
+      0%, 100% { filter: drop-shadow(0 0 5px rgba(45, 212, 191, 0.7)); opacity: 0.85; }
+      50% { filter: drop-shadow(0 0 16px rgba(45, 212, 191, 1)); opacity: 1; }
+    }
+    .glow-teal { animation: pulseTeal 1.7s ease-in-out infinite; }
+
+    @keyframes pulseAmber {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.7)); }
+      50% { filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.95)); }
+    }
+    .glow-amber { animation: pulseAmber 1.5s ease-in-out infinite; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .anim-shake { animation: shake 0.34s ease-in-out; }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-slow { transform-origin: center; animation: spinSlow 20s linear infinite; }
+
+    @keyframes electronFlow {
+      0% { stroke-dashoffset: 40; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .electron-flow { stroke-dasharray: 6 6; animation: electronFlow 0.9s linear infinite; }
+
+    @keyframes snowFall {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 0.95; }
+      100% { transform: translateY(var(--dy, 26px)); opacity: 0.95; }
+    }
+    .snow-dot { animation: snowFall var(--dur, 1.3s) ease-out forwards; }
+
+    .svg-btn { cursor: pointer; transition: filter 0.18s; }
+    .svg-btn:hover { filter: brightness(1.14); }
+
+    /* Toast 与 Modal */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      max-width: 92vw;
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .toast-inner {
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.24);
+      text-align: center;
+    }
+
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-mask.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 22px;
+      max-width: 440px;
+      width: 100%;
+      padding: 26px;
+      text-align: center;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+    }
+
+    .qr-frame {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .hidden { display: none !important; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mt-5 { margin-top: 20px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .text-center { text-align: center; }
+    .text-sm { font-size: 13px; }
+    .text-xs { font-size: 12px; }
+    .font-bold { font-weight: 700; }
+    .flex-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部常驻状态栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">⚗️</div>
+        <div>
+          <div class="brand-title">
+            <span>微观大冒险：苯酚与溴水的闪电取代</span>
+            <span id="headerRoomPill" class="room-pill">课堂码: CHEM01</span>
+          </div>
+          <div id="studentProgressWrap" class="step-dots">
+            <span class="step-dot" id="dot-1"></span>
+            <span class="step-dot" id="dot-2"></span>
+            <span class="step-dot" id="dot-3"></span>
+            <span class="step-dot" id="dot-4"></span>
+            <span class="step-dot" id="dot-5"></span>
+            <span id="stageLabel" class="step-text">准备出发</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 模式切换（含 ?role=student 时自动隐藏） -->
+      <div id="modeSwitchWrap" class="mode-switch">
+        <button id="btnModeStudent" class="mode-btn active" onclick="switchMode('student')">🎓 学生闯关</button>
+        <button id="btnModeTeacher" class="mode-btn" onclick="switchMode('teacher')">📊 教师配置与二维码</button>
+      </div>
+
+      <!-- 得分、用时与音效 -->
+      <div class="status-controls">
+        <div id="scoreStatBox" class="stat-badge">
+          <span>得分</span>
+          <span id="scoreDisplay" class="stat-score">0</span>
+          <span class="text-xs">/100</span>
+        </div>
+        <div id="timerStatBox" class="stat-badge">
+          <span>⏱️</span>
+          <span id="timerDisplay">00:00</span>
+        </div>
+        <button id="soundBtn" class="icon-btn" onclick="toggleSound()" title="开启/静音音效">🔊 音效</button>
+        <button id="resetBtn" class="icon-btn" onclick="openModal('resetModal')" title="重新开始">🔄 重置</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 顶部已交卷回执横幅（锁定状态下在学生端常驻提醒） -->
+  <div id="topLockBanner" class="lock-banner hidden"></div>
+
+  <!-- 主内容区 -->
+  <main class="main-wrap">
+    <div id="app"></div>
+  </main>
+
+  <!-- 浮动提示条 -->
+  <div id="toast" class="toast">
+    <div id="toastInner" class="toast-inner"></div>
+  </div>
+
+  <!-- 重置确认弹窗 -->
+  <div id="resetModal" class="modal-mask">
+    <div class="modal-box anim-pop">
+      <div style="font-size:38px;margin-bottom:8px;">🔄</div>
+      <h3 class="h2">重新开始闯关？</h3>
+      <p class="lead mb-4">当前关卡进度与本轮得分将清零（已提交的云端交卷锁不会被清除）。</p>
+      <div class="flex-row justify-center">
+        <button class="btn btn-soft" style="flex:1" onclick="closeModal('resetModal')">继续实验</button>
+        <button class="btn btn-primary" style="flex:1" onclick="confirmReset()">确认重来</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 教师全屏投屏二维码弹窗 -->
+  <div id="qrZoomModal" class="modal-mask">
+    <div class="modal-box anim-pop" style="max-width:520px;">
+      <span class="tag tag-teal mb-2">📱 微信 / 手机相机扫码直达</span>
+      <h3 class="h2">苯酚与溴水的闪电取代</h3>
+      <p class="lead mb-3">请同学们扫码进入互动闯关，完成后提交成绩</p>
+      <div class="qr-frame" style="padding:18px;">
+        <canvas id="qrZoomCanvas" width="280" height="280"></canvas>
+      </div>
+      <div class="mt-3" style="font-size:18px;font-weight:900;color:var(--indigo-dark);">
+        课堂码：<span id="qrZoomRoomCode" style="font-family:monospace;">CHEM01</span>
+      </div>
+      <button class="btn btn-primary btn-full mt-4" onclick="closeModal('qrZoomModal')">关闭全屏投屏</button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       0. 教师快捷配置常量区（已写死默认 QuickForm 接收接口地址）
+    ========================================================================= */
+    const DEFAULT_QUICKFORM_URL = 'https://quickform.cn/api/y80rz8s1gy';
+    const DEFAULT_ROOM_CODE = 'CHEM01';
+
+    /* =========================================================================
+       1. 纯 JavaScript 零依赖二维码绘制引擎（直接渲染到 HTML5 Canvas，支持 V1~V10）
+    ========================================================================= */
+    const CanvasQR = (function () {
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      let v = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = v;
+        LOG[v] = i;
+        v <<= 1;
+        if (v & 0x100) v ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+
+      function rsEncode(data, ecCount) {
+        let gen = [1];
+        for (let i = 0; i < ecCount; i++) {
+          const next = new Array(gen.length + 1).fill(0);
+          for (let j = 0; j < gen.length; j++) {
+            next[j] ^= gen[j];
+            next[j + 1] ^= gfMul(gen[j], EXP[i]);
+          }
+          gen = next;
+        }
+        const msg = data.concat(new Array(ecCount).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const coef = msg[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) msg[i + j] ^= gfMul(gen[j], coef);
+          }
+        }
+        return msg.slice(data.length);
+      }
+
+      const VER_TABLE = {
+        1:  [26,  7,  1, 19, 0, 0],
+        2:  [44,  10, 1, 34, 0, 0],
+        3:  [70,  15, 1, 55, 0, 0],
+        4:  [100, 20, 1, 80, 0, 0],
+        5:  [134, 26, 1, 108, 0, 0],
+        6:  [172, 18, 2, 68, 0, 0],
+        7:  [196, 20, 2, 78, 0, 0],
+        8:  [242, 24, 2, 97, 0, 0],
+        9:  [292, 30, 2, 116, 0, 0],
+        10: [346, 18, 2, 68, 2, 69]
+      };
+
+      const ALIGN_POS = {
+        1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30],
+        6: [6, 34], 7: [6, 22, 38], 8: [6, 24, 42], 9: [6, 26, 46], 10: [6, 28, 50]
+      };
+      const VER_BITS = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3 };
+      const FMT_L_MASK0 = 0x77c4;
+
+      function utf8Bytes(str) {
+        const out = [];
+        for (let i = 0; i < str.length; i++) {
+          let c = str.charCodeAt(i);
+          if (c < 0x80) out.push(c);
+          else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+          else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+            const c2 = str.charCodeAt(++i);
+            const cp = ((c - 0xd800) << 10) + (c2 - 0xdc00) + 0x10000;
+            out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3f), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+          } else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+        }
+        return out;
+      }
+
+      function buildMatrix(text) {
+        const bytes = utf8Bytes(text);
+        let ver = 1;
+        for (; ver <= 10; ver++) {
+          const info = VER_TABLE[ver];
+          const cap = info[2] * info[3] + info[4] * info[5];
+          if (bytes.length + (ver < 10 ? 2 : 3) <= cap) break;
+        }
+        if (ver > 10) throw new Error('链接过长，超出二维码容量');
+
+        const [, ecPerBlk, b1, d1, b2, d2] = VER_TABLE[ver];
+        const dataCap = b1 * d1 + b2 * d2;
+        const bits = [];
+        const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        pushBits(0x4, 4);
+        pushBits(bytes.length, ver < 10 ? 8 : 16);
+        bytes.forEach(b => pushBits(b, 8));
+        const maxBits = dataCap * 8;
+        for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCW = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+          dataCW.push(b);
+        }
+        const pads = [0xec, 0x11];
+        let pIdx = 0;
+        while (dataCW.length < dataCap) dataCW.push(pads[pIdx++ % 2]);
+
+        const dataBlocks = [], ecBlocks = [];
+        let offset = 0;
+        for (let i = 0; i < b1; i++) {
+          const blk = dataCW.slice(offset, offset + d1); offset += d1;
+          dataBlocks.push(blk); ecBlocks.push(rsEncode(blk, ecPerBlk));
+        }
+        for (let i = 0; i < b2; i++) {
+          const blk = dataCW.slice(offset, offset + d2); offset += d2;
+          dataBlocks.push(blk); ecBlocks.push(rsEncode(blk, ecPerBlk));
+        }
+
+        const finalCW = [];
+        const maxD = Math.max(d1, d2);
+        for (let i = 0; i < maxD; i++) for (let j = 0; j < dataBlocks.length; j++) if (i < dataBlocks[j].length) finalCW.push(dataBlocks[j][i]);
+        for (let i = 0; i < ecPerBlk; i++) for (let j = 0; j < ecBlocks.length; j++) finalCW.push(ecBlocks[j][i]);
+
+        const size = ver * 4 + 17;
+        const mat = Array.from({ length: size }, () => new Int8Array(size));
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+
+        const setMod = (r, c, dark, func = true) => {
+          if (r < 0 || c < 0 || r >= size || c >= size) return;
+          mat[r][c] = dark ? 1 : -1;
+          if (func) isFunc[r][c] = 1;
+        };
+
+        const drawFinder = (r0, c0) => {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = r0 + r, cc = c0 + c;
+              if (rr < 0 || cc < 0 || rr >= size || cc >= size) continue;
+              const dark = (r >= 0 && r <= 6 && c >= 0 && c <= 6) &&
+                (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+              setMod(rr, cc, dark, true);
+            }
+          }
+        };
+        drawFinder(0, 0); drawFinder(0, size - 7); drawFinder(size - 7, 0);
+
+        const aligns = ALIGN_POS[ver];
+        for (let i = 0; i < aligns.length; i++) {
+          for (let j = 0; j < aligns.length; j++) {
+            const r0 = aligns[i], c0 = aligns[j];
+            if (isFunc[r0][c0]) continue;
+            for (let r = -2; r <= 2; r++) {
+              for (let c = -2; c <= 2; c++) setMod(r0 + r, c0 + c, Math.max(Math.abs(r), Math.abs(c)) !== 1, true);
+            }
+          }
+        }
+
+        for (let i = 8; i < size - 8; i++) { setMod(6, i, i % 2 === 0, true); setMod(i, 6, i % 2 === 0, true); }
+        setMod(size - 8, 8, true, true);
+
+        for (let i = 0; i < 9; i++) if (i !== 6) { isFunc[8][i] = 1; isFunc[i][8] = 1; }
+        for (let i = 0; i < 8; i++) { isFunc[8][size - 1 - i] = 1; isFunc[size - 1 - i][8] = 1; }
+
+        if (ver >= 7) {
+          const vb = VER_BITS[ver];
+          for (let i = 0; i < 18; i++) {
+            const dark = ((vb >> i) & 1) === 1;
+            const r = Math.floor(i / 3), c = size - 11 + (i % 3);
+            setMod(r, c, dark, true); setMod(c, r, dark, true);
+          }
+        }
+
+        let bitIdx = 0, dir = -1;
+        const totalBits = finalCW.length * 8;
+        for (let col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          for (let i = 0; i < size; i++) {
+            const row = dir === -1 ? (size - 1 - i) : i;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = col - dx;
+              if (isFunc[row][c]) continue;
+              let dark = bitIdx < totalBits ? (((finalCW[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1) === 1) : false;
+              bitIdx++;
+              if ((row + c) % 2 === 0) dark = !dark;
+              mat[row][c] = dark ? 1 : -1;
+            }
+          }
+          dir = -dir;
+        }
+
+        for (let i = 0; i < 15; i++) {
+          const dark = ((FMT_L_MASK0 >> i) & 1) === 1;
+          if (i < 6) mat[8][i] = dark ? 1 : -1;
+          else if (i < 8) mat[8][i + 1] = dark ? 1 : -1;
+          else mat[8][size - 15 + i] = dark ? 1 : -1;
+          if (i < 8) mat[size - 1 - i][8] = dark ? 1 : -1;
+          else if (i < 9) mat[15 - i][8] = dark ? 1 : -1;
+          else mat[14 - i][8] = dark ? 1 : -1;
+        }
+        return mat;
+      }
+
+      function drawToCanvas(canvas, text, pxSize = 200) {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = pxSize;
+        canvas.height = pxSize;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, pxSize, pxSize);
+        try {
+          const mat = buildMatrix(text);
+          const n = mat.length;
+          const quiet = 3;
+          const full = n + quiet * 2;
+          const cell = Math.floor(pxSize / full);
+          const margin = Math.floor((pxSize - cell * full) / 2);
+          ctx.fillStyle = '#0f172a';
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (mat[r][c] === 1) {
+                ctx.fillRect(margin + (c + quiet) * cell, margin + (r + quiet) * cell, cell, cell);
+              }
+            }
+          }
+        } catch (e) {
+          ctx.fillStyle = '#dc2626';
+          ctx.font = '12px sans-serif';
+          ctx.fillText('二维码生成失败', 16, pxSize / 2);
+        }
+      }
+
+      return { drawToCanvas };
+    })();
+
+    /* =========================================================================
+       2. 纯 Web Audio API 合成音效系统（7 种柔和教学交互音效）
+    ========================================================================= */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      }
+      playClick() {
+        if (!this.enabled) return;
+        this.init(); if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(640, t);
+        o.frequency.exponentialRampToValueAtTime(920, t + 0.05);
+        g.gain.setValueAtTime(0.09, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(t); o.stop(t + 0.07);
+      }
+      playElectronFlow() {
+        if (!this.enabled) return;
+        this.init(); if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        [293.66, 440.0].forEach((f, idx) => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = idx === 0 ? 'triangle' : 'sine';
+          o.frequency.setValueAtTime(f, t);
+          o.frequency.exponentialRampToValueAtTime(f * 2.5, t + 0.5);
+          g.gain.setValueAtTime(0.01, t);
+          g.gain.linearRampToValueAtTime(0.1, t + 0.14);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+          o.connect(g); g.connect(this.ctx.destination);
+          o.start(t); o.stop(t + 0.62);
+        });
+      }
+      playCleavage() {
+        if (!this.enabled) return;
+        this.init(); if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(400, t);
+        o.frequency.exponentialRampToValueAtTime(120, t + 0.12);
+        g.gain.setValueAtTime(0.11, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(t); o.stop(t + 0.15);
+      }
+      playSubSuccess() {
+        if (!this.enabled) return;
+        this.init(); if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((f, i) => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(f, t + i * 0.05);
+          g.gain.setValueAtTime(0.09, t + i * 0.05);
+          g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.05 + 0.28);
+          o.connect(g); g.connect(this.ctx.destination);
+          o.start(t + i * 0.05); o.stop(t + i * 0.05 + 0.3);
+        });
+      }
+      playPrecipitate() {
+        if (!this.enabled) return;
+        this.init(); if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        [987.77, 1318.5, 1567.98, 1975.5].forEach((f, i) => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'sine';
+          const st = t + i * 0.065;
+          o.frequency.setValueAtTime(f, st);
+          g.gain.setValueAtTime(0.07, st);
+          g.gain.exponentialRampToValueAtTime(0.001, st + 0.34);
+          o.connect(g); g.connect(this.ctx.destination);
+          o.start(st); o.stop(st + 0.36);
+        });
+      }
+      playError() {
+        if (!this.enabled) return;
+        this.init(); if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(240, t);
+        o.frequency.linearRampToValueAtTime(185, t + 0.18);
+        g.gain.setValueAtTime(0.1, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(t); o.stop(t + 0.24);
+      }
+      playVictory() {
+        if (!this.enabled) return;
+        this.init(); if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        [{ f: 523.25, s: 0, d: 0.15 }, { f: 659.25, s: 0.12, d: 0.15 }, { f: 783.99, s: 0.24, d: 0.18 }, { f: 1046.5, s: 0.38, d: 0.5 }]
+          .forEach(n => {
+            const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(n.f, t + n.s);
+            g.gain.setValueAtTime(0.11, t + n.s);
+            g.gain.exponentialRampToValueAtTime(0.001, t + n.s + n.d);
+            o.connect(g); g.connect(this.ctx.destination);
+            o.start(t + n.s); o.stop(t + n.s + n.d + 0.02);
+          });
+      }
+    }
+    const soundFX = new SoundEngine();
+
+    /* =========================================================================
+       3. QuickForm URL 解析、防重复提交锁（roomCode + quickformUrl）与全局状态
+    ========================================================================= */
+    function normalizeQuickFormUrl(raw) {
+      const s = (raw || '').trim();
+      if (!s) return '';
+      if (/^https?:\/\//i.test(s)) return s;
+      // 仅传表单 ID 时自动补全
+      const cleanId = s.replace(/^\/+/, '').replace(/^api\//i, '');
+      return `https://quickform.cn/api/${cleanId}`;
+    }
+
+    function extractQuickFormId(url) {
+      const m = (url || '').trim().match(/^https?:\/\/quickform\.cn\/api\/([a-zA-Z0-9_-]+)\/?$/i);
+      return m ? m[1] : '';
+    }
+
+    function sanitizeText(str) {
+      return String(str || '').trim().replace(/\s+/g, ' ');
+    }
+
+    function formatDateTime(d = new Date()) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function getLockKey(roomCode, qfUrl) {
+      const r = (roomCode || DEFAULT_ROOM_CODE).toUpperCase();
+      const u = normalizeQuickFormUrl(qfUrl) || DEFAULT_QUICKFORM_URL;
+      return `phenol_qf_lock_${r}_${u}`;
+    }
+
+    function readLock(roomCode, qfUrl) {
+      try {
+        const raw = localStorage.getItem(getLockKey(roomCode, qfUrl));
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveLock(roomCode, qfUrl, receipt) {
+      try {
+        localStorage.setItem(getLockKey(roomCode, qfUrl), JSON.stringify(receipt));
+      } catch (e) {
+        console.warn('localStorage 写入失败:', e);
+      }
+    }
+
+    function clearLock(roomCode, qfUrl) {
+      try {
+        localStorage.removeItem(getLockKey(roomCode, qfUrl));
+      } catch (e) {}
+    }
+
+    // 解析 URL 参数：?qf=表单ID、?api=完整接口地址、?room=课堂码、?role=student
+    const urlParams = new URLSearchParams(window.location.search);
+    const isStudentLockedUrl = urlParams.get('role') === 'student';
+    const initRoom = (urlParams.get('room') || DEFAULT_ROOM_CODE).toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 12) || DEFAULT_ROOM_CODE;
+    const initQfUrl = normalizeQuickFormUrl(urlParams.get('api') || urlParams.get('qf') || DEFAULT_QUICKFORM_URL);
+    const defaultBaseUrl = (window.location.origin && window.location.origin !== 'null')
+      ? (window.location.origin + window.location.pathname)
+      : window.location.href.split('?')[0];
+
+    const state = {
+      mode: 'student', // 'student' | 'teacher'
+      roomCode: initRoom,
+      quickformUrl: initQfUrl,
+      deployBaseUrl: defaultBaseUrl,
+      studentName: '',
+      studentClassId: '',
+      view: 'welcome', // welcome, level1..level5, summary
+      startTime: null,
+      elapsedSec: 0,
+      timerHandle: null,
+      submitting: false,
+      lastSubmitError: false,
+      scores: {
+        l1_s1: 0, l1_s2: 0, l1_pen: 0, // 5 + 15 = 20
+        l2_s1: 0, l2_s2: 0, l2_pen: 0, // 10 + 10 = 20
+        l3: 0, l3_pen: 0,              // 7 + 7 + 6 = 20
+        l4_s1: 0, l4_s2: 0, l4_pen: 0, // 5 + 15 = 20
+        l5: 0                          // 4 * 5 = 20
+      },
+      l1: { attached: false, found: [] },
+      l2: { dist: 0, cleaved: false, solved: false },
+      l3: { doneSites: [], hbrCount: 0 },
+      l4: { drops: 0, blanks: [null, null, null], activeBlank: 0, solved: false },
+      l5: { idx: 0, answered: [false, false, false, false], choices: [null, null, null, null] }
+    };
+
+    function getLevelScores() {
+      const s = state.scores;
+      return [
+        s.l1_s1 + Math.max(0, s.l1_s2 - s.l1_pen),
+        s.l2_s1 + Math.max(0, s.l2_s2 - s.l2_pen),
+        Math.max(0, s.l3 - s.l3_pen),
+        s.l4_s1 + Math.max(0, s.l4_s2 - s.l4_pen),
+        s.l5
+      ];
+    }
+
+    function getTotalScore() {
+      return Math.min(100, getLevelScores().reduce((a, b) => a + b, 0));
+    }
+
+    function formatTimer(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.startTime = Date.now();
+      state.elapsedSec = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+      state.timerHandle = setInterval(() => {
+        if (state.view !== 'welcome' && state.view !== 'summary' && state.mode === 'student') {
+          state.elapsedSec = Math.floor((Date.now() - state.startTime) / 1000);
+          document.getElementById('timerDisplay').textContent = formatTimer(state.elapsedSec);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerHandle) {
+        clearInterval(state.timerHandle);
+        state.timerHandle = null;
+      }
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = 'info') {
+      const el = document.getElementById('toast');
+      const inner = document.getElementById('toastInner');
+      const colors = { success: '#0d9488', error: '#dc2626', warning: '#d97706', info: '#4f46e5' };
+      inner.style.background = colors[type] || colors.info;
+      inner.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || '📋 已复制到剪贴板！', 'success');
+      } catch (e) {
+        showToast('复制失败，请手动长按选择复制', 'warning');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openModal(id) {
+      soundFX.playClick();
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      soundFX.playClick();
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function toggleSound() {
+      soundFX.enabled = !soundFX.enabled;
+      document.getElementById('soundBtn').textContent = soundFX.enabled ? '🔊 音效' : '🔇 静音';
+      if (soundFX.enabled) soundFX.playClick();
+    }
+
+    function switchMode(m) {
+      if (state.mode === m) return;
+      soundFX.playClick();
+      state.mode = m;
+      render();
+    }
+
+    function goTo(v) {
+      soundFX.playClick();
+      state.view = v;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function resetGameData() {
+      stopTimer();
+      state.view = 'welcome';
+      state.elapsedSec = 0;
+      state.lastSubmitError = false;
+      state.scores = {
+        l1_s1: 0, l1_s2: 0, l1_pen: 0,
+        l2_s1: 0, l2_s2: 0, l2_pen: 0,
+        l3: 0, l3_pen: 0,
+        l4_s1: 0, l4_s2: 0, l4_pen: 0,
+        l5: 0
+      };
+      state.l1 = { attached: false, found: [] };
+      state.l2 = { dist: 0, cleaved: false, solved: false };
+      state.l3 = { doneSites: [], hbrCount: 0 };
+      state.l4 = { drops: 0, blanks: [null, null, null], activeBlank: 0, solved: false };
+      state.l5 = { idx: 0, answered: [false, false, false, false], choices: [null, null, null, null] };
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function confirmReset() {
+      closeModal('resetModal');
+      resetGameData();
+      render();
+    }
+
+    function updateHeader() {
+      document.getElementById('headerRoomPill').textContent = `课堂码: ${state.roomCode}`;
+      document.getElementById('scoreDisplay').textContent = getTotalScore();
+
+      const modeWrap = document.getElementById('modeSwitchWrap');
+      modeWrap.classList.toggle('hidden', isStudentLockedUrl);
+
+      document.getElementById('btnModeStudent').classList.toggle('active', state.mode === 'student');
+      document.getElementById('btnModeTeacher').classList.toggle('active', state.mode === 'teacher');
+
+      const isT = state.mode === 'teacher';
+      document.getElementById('studentProgressWrap').classList.toggle('hidden', isT);
+      document.getElementById('scoreStatBox').classList.toggle('hidden', isT);
+      document.getElementById('timerStatBox').classList.toggle('hidden', isT);
+      document.getElementById('resetBtn').classList.toggle('hidden', isT);
+
+      // 5 关进度点更新
+      const idxMap = { welcome: 0, level1: 1, level2: 2, level3: 3, level4: 4, level5: 5, summary: 6 };
+      const curIdx = idxMap[state.view] || 0;
+      for (let i = 1; i <= 5; i++) {
+        const dot = document.getElementById('dot-' + i);
+        if (!dot) continue;
+        dot.className = 'step-dot' + (curIdx > i ? ' done' : (curIdx === i ? ' active' : ''));
+      }
+      const labelMap = {
+        welcome: '准备出发',
+        level1: '第1关 羟基助推',
+        level2: '第2关 极化分裂',
+        level3: '第3关 闪电取代',
+        level4: '第4关 试管方程',
+        level5: '第5关 机理问答',
+        summary: '闯关完成'
+      };
+      document.getElementById('stageLabel').textContent = labelMap[state.view] || '准备出发';
+
+      // 顶部已交卷横幅
+      const lock = readLock(state.roomCode, state.quickformUrl);
+      const banner = document.getElementById('topLockBanner');
+      if (!isT && lock) {
+        banner.classList.remove('hidden');
+        banner.textContent = `✅ 已完成交卷回执：${lock.姓名} · ${lock.总分} 分 · 提交于 ${lock.提交时间}（本设备已锁定，可继续巩固练习）`;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function render() {
+      updateHeader();
+      const app = document.getElementById('app');
+      if (state.mode === 'teacher') {
+        renderTeacher(app);
+        return;
+      }
+      switch (state.view) {
+        case 'welcome': renderWelcome(app); break;
+        case 'level1': renderLevel1(app); break;
+        case 'level2': renderLevel2(app); break;
+        case 'level3': renderLevel3(app); break;
+        case 'level4': renderLevel4(app); break;
+        case 'level5': renderLevel5(app); break;
+        case 'summary': renderSummary(app); break;
+      }
+    }
+
+    /* =========================================================================
+       ■ 已完成交卷回执卡片组件
+    ========================================================================= */
+    function renderReceiptCard(lock) {
+      return `
+        <div class="info-panel info-panel-teal anim-pop" style="text-align:left;border-width:2px;">
+          <div class="flex-row justify-between mb-2">
+            <span class="tag tag-teal">✅ 已完成交卷回执</span>
+            <span class="text-xs font-bold" style="color:var(--teal-dark);">课堂码：${esc(lock.课堂码)}</span>
+          </div>
+          <div style="font-size:15px;font-weight:900;color:#0f766e;margin-bottom:4px;">
+            ${esc(lock.姓名)}${lock.学号或班级 && lock.学号或班级 !== '未填写' ? `（${esc(lock.学号或班级)}）` : ''}
+            · 最终成绩：<span style="font-size:20px;color:#059669;">${lock.总分} 分</span>
+          </div>
+          <div class="text-xs" style="color:#115e59;">
+            各关小分：${lock.第1关_羟基活化} / ${lock.第2关_溴分子极化} / ${lock.第3关_三步取代} / ${lock.第4关_实验与方程式} / ${lock.第5关_机理问答}
+            · 用时 ${lock['通关用时(秒)']} 秒 · 提交时间：${esc(lock.提交时间)}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       ■ 欢迎页
+    ========================================================================= */
+    function renderWelcome(app) {
+      const lock = readLock(state.roomCode, state.quickformUrl);
+
+      app.innerHTML = `
+        <div class="card text-center anim-pop">
+          <span class="tag">🔬 互动微观化学实验室 · 百分制闯关</span>
+          <h1 class="h1">微观大冒险：苯酚与溴水的闪电取代</h1>
+          <p class="lead" style="max-width:620px;margin:0 auto 18px;">
+            通过 5 个渐进式微观互动关卡，亲手操控电子云、极化溴分子并完成三步闪电取代，直观理解“常温无需催化剂、瞬间析出白色沉淀”的反应机理。
+          </p>
+
+          <div style="display:flex;justify-content:center;margin:8px 0 18px;">
+            <svg viewBox="0 0 220 186" width="176" height="150" class="anim-float">
+              <circle cx="110" cy="102" r="72" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 6" class="spin-slow" opacity="0.65"/>
+              <polygon points="110,54 152,78 152,126 110,150 68,126 68,78" fill="#eef2ff" stroke="#4f46e5" stroke-width="5" stroke-linejoin="round"/>
+              <circle cx="110" cy="102" r="27" fill="none" stroke="#0d9488" stroke-width="3" stroke-dasharray="8 5" class="spin-slow"/>
+              <line x1="110" y1="54" x2="110" y2="27" stroke="#4f46e5" stroke-width="5"/>
+              <circle cx="110" cy="23" r="14" fill="#0d9488" class="glow-teal"/>
+              <text x="110" y="28" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">O</text>
+              <line x1="124" y1="20" x2="144" y2="14" stroke="#64748b" stroke-width="3.5"/>
+              <circle cx="149" cy="13" r="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+              <text x="149" y="17" text-anchor="middle" fill="#334155" font-size="11" font-weight="bold">H</text>
+            </svg>
+          </div>
+
+          ${lock ? `
+            <div style="max-width:640px;margin:0 auto 20px;">
+              ${renderReceiptCard(lock)}
+            </div>
+            <button class="btn btn-primary" onclick="startAdventure()">
+              🔁 再练一遍（练习模式，不重复提交）
+            </button>
+          ` : `
+            <div class="info-panel info-panel-indigo" style="max-width:640px;margin:0 auto 20px;text-align:left;">
+              <div class="text-xs font-bold mb-2" style="color:var(--indigo-dark);">
+                📝 填写学生信息（通关后一键提交，每人每课堂限交一次）
+              </div>
+              <div class="grid-3">
+                <div>
+                  <label class="field-label">姓名 *</label>
+                  <input class="input" type="text" maxlength="20" placeholder="请输入真实姓名"
+                    value="${esc(state.studentName)}" oninput="state.studentName = this.value"/>
+                </div>
+                <div>
+                  <label class="field-label">学号 / 班级（选填）</label>
+                  <input class="input" type="text" maxlength="24" placeholder="如：3班 18号"
+                    value="${esc(state.studentClassId)}" oninput="state.studentClassId = this.value"/>
+                </div>
+                <div>
+                  <label class="field-label">课堂码</label>
+                  <input class="input input-mono" type="text" maxlength="12" value="${esc(state.roomCode)}"
+                    oninput="updateRoomCode(this.value)"/>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="padding:14px 32px;font-size:16px;" onclick="startAdventure()">
+              🚀 开启微观实验闯关
+            </button>
+          `}
+        </div>
+      `;
+    }
+
+    function updateRoomCode(val) {
+      state.roomCode = (val || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 12) || DEFAULT_ROOM_CODE;
+      updateHeader();
+    }
+
+    function startAdventure() {
+      soundFX.init();
+      soundFX.playElectronFlow();
+      startTimer();
+      goTo('level1');
+    }
+
+    /* =========================================================================
+       ■ 第 1 关（20分）：羟基的“电子助推器”
+    ========================================================================= */
+    function renderLevel1(app) {
+      const { attached, found } = state.l1;
+      const done = found.length === 3;
+      const pts = {
+        2: { x: 248, y: 132, hx: 290, hy: 108 },
+        3: { x: 248, y: 208, hx: 290, hy: 232 },
+        4: { x: 180, y: 246, hx: 180, hy: 292 },
+        5: { x: 112, y: 208, hx: 70, hy: 232 },
+        6: { x: 112, y: 132, hx: 70, hy: 108 }
+      };
+
+      const renderNode = (id) => {
+        const p = pts[id];
+        const isHot = [2, 4, 6].includes(id);
+        const isHit = found.includes(id);
+        const glow = attached && isHot;
+        return `
+          <g id="l1-c-${id}" class="${attached ? 'svg-btn' : ''}" onclick="clickL1Carbon(${id})">
+            <line x1="${p.x}" y1="${p.y}" x2="${p.hx}" y2="${p.hy}" stroke="#94a3b8" stroke-width="3.5"/>
+            <circle cx="${p.hx}" cy="${p.hy}" r="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+            <text x="${p.hx}" y="${p.hy + 4}" text-anchor="middle" fill="#334155" font-size="11" font-weight="bold">H</text>
+            ${glow ? `<circle cx="${p.x}" cy="${p.y}" r="24" fill="rgba(45,212,191,0.28)" class="glow-teal"/>` : ''}
+            <circle cx="${p.x}" cy="${p.y}" r="16"
+              fill="${isHit ? '#10b981' : (glow ? '#0d9488' : '#334155')}"
+              stroke="${isHit ? '#a7f3d0' : (glow ? '#99f6e4' : '#64748b')}" stroke-width="2.5"/>
+            <text x="${p.x}" y="${p.y + 5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">${id}</text>
+            ${glow ? `
+              <rect x="${p.x - 16}" y="${p.y - 36}" width="32" height="17" rx="8" fill="${isHit ? '#059669' : '#0f766e'}"/>
+              <text x="${p.x}" y="${p.y - 24}" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">${isHit ? '✓ δ-' : 'δ-'}</text>
+            ` : ''}
+          </g>
+        `;
+      };
+
+      app.innerHTML = `
+        <div class="card anim-pop">
+          <div class="flex-row justify-between mb-2">
+            <span class="tag">第 1 关 · 20 分</span>
+            <span class="text-xs font-bold" style="color:var(--text-muted);">
+              ${!attached ? '步骤 1/2：触发羟基推电子' : (done ? '✅ 本关完成' : `步骤 2/2：已找出 ${found.length}/3 个活化位点`)}
+            </span>
+          </div>
+          <h2 class="h2">羟基的“电子助推器”</h2>
+          <p class="lead mb-4">
+            点击苯酚分子顶端的 <strong>-OH（羟基）</strong>，观察氧原子孤对电子如何向苯环推进，使邻、对位碳原子的电子云密度大幅升高！
+          </p>
+
+          <div class="grid-2">
+            <div class="stage-box">
+              <svg viewBox="0 0 360 320" style="width:100%;max-width:340px;height:auto;">
+                <polygon points="180,94 248,132 248,208 180,246 112,208 112,132"
+                  fill="rgba(30,41,59,0.85)" stroke="#64748b" stroke-width="5.5" stroke-linejoin="round"/>
+                <circle cx="180" cy="170" r="42" fill="none" stroke="${attached ? '#2dd4bf' : '#64748b'}"
+                  stroke-width="3.5" stroke-dasharray="9 6" class="${attached ? 'spin-slow' : ''}"/>
+                ${attached ? `
+                  <path d="M180,48 L180,94 L248,132 M180,94 L112,132 M180,94 L180,246"
+                    fill="none" stroke="#2dd4bf" stroke-width="3" class="electron-flow" opacity="0.9"/>
+                ` : ''}
+                <circle cx="180" cy="94" r="15" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+                <text x="180" y="99" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="bold">1</text>
+
+                <g class="${!attached ? 'svg-btn' : ''}" onclick="activateOH()">
+                  <line x1="180" y1="94" x2="180" y2="52" stroke="${attached ? '#2dd4bf' : '#818cf8'}" stroke-width="5"/>
+                  ${!attached ? `<circle cx="180" cy="40" r="26" fill="rgba(45,212,191,0.28)" class="glow-teal"/>` : ''}
+                  <circle cx="180" cy="40" r="18" fill="${attached ? '#0d9488' : '#4f46e5'}" stroke="#ccfbf1" stroke-width="2.5"/>
+                  <text x="180" y="45" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">O</text>
+                  <line x1="198" y1="34" x2="222" y2="25" stroke="#94a3b8" stroke-width="3.5"/>
+                  <circle cx="228" cy="23" r="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                  <text x="228" y="27" text-anchor="middle" fill="#334155" font-size="11" font-weight="bold">H</text>
+                </g>
+
+                ${[2, 3, 4, 5, 6].map(renderNode).join('')}
+              </svg>
+              ${!attached ? `<button class="btn btn-teal mt-2" onclick="activateOH()">⚡ 点击 -OH 启动电子助推 (+5分)</button>` : ''}
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="info-panel info-panel-indigo">
+                <div class="font-bold mb-2" style="color:var(--indigo-dark);">🎯 操作指引</div>
+                ${!attached ? `
+                  <p class="text-sm">点击苯酚顶端的 <strong>-OH 羟基</strong>（或下方按钮），触发氧原子孤对电子向苯环推进的动画。</p>
+                ` : (!done ? `
+                  <p class="text-sm">电子云已注入苯环！请依次点击亮起 <strong style="color:var(--teal-dark);">δ-（高电子云密度）</strong> 的 <strong>3 个活化碳位</strong>。</p>
+                  <p class="text-xs mt-2" style="color:var(--text-muted);">计分提示：每找对 1 个得 5 分，误点间位仅轻扣 1 分。</p>
+                ` : `
+                  <p class="text-sm font-bold" style="color:var(--teal-dark);">🎉 精准找出 2、4、6 号（邻、对位）三大活化位点！</p>
+                `)}
+              </div>
+
+              ${done ? `
+                <div class="info-panel info-panel-teal anim-pop">
+                  <div class="font-bold mb-1" style="color:var(--teal-dark);">💡 核心机理</div>
+                  <p class="text-sm" style="color:#115e59;">
+                    羟基向苯环推电子，专门提高 <strong>邻位（2、6）和对位（4）</strong> 的电子云密度，让苯环变得异常活泼。
+                  </p>
+                  <button class="btn btn-primary btn-full mt-3" onclick="goTo('level2')">进入第 2 关：溴分子的极化分裂 →</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function activateOH() {
+      if (state.l1.attached) return;
+      soundFX.playElectronFlow();
+      state.l1.attached = true;
+      state.scores.l1_s1 = 5;
+      showToast('⚡ 孤对电子涌入苯环！2、4、6 号位已高亮活化 (+5分)', 'success');
+      render();
+    }
+
+    function clickL1Carbon(id) {
+      if (!state.l1.attached) {
+        soundFX.playError();
+        showToast('请先点击顶部的 -OH 启动电子助推！', 'warning');
+        return;
+      }
+      if (state.l1.found.length === 3) return;
+      if ([2, 4, 6].includes(id)) {
+        if (state.l1.found.includes(id)) return;
+        soundFX.playSubSuccess();
+        state.l1.found.push(id);
+        state.scores.l1_s2 += 5;
+        showToast(`✅ 锁定 ${id} 号活化位点！(+5分)`, 'success');
+        render();
+      } else {
+        soundFX.playError();
+        state.scores.l1_pen += 1;
+        const el = document.getElementById('l1-c-' + id);
+        if (el) { el.classList.remove('anim-shake'); void el.offsetWidth; el.classList.add('anim-shake'); }
+        showToast('💡 3、5 号间位电子云密度较低，请点亮着的邻/对位 (-1分)', 'warning');
+        updateHeader();
+      }
+    }
+
+    /* =========================================================================
+       ■ 第 2 关（20分）：溴分子的“极化分裂”
+    ========================================================================= */
+    function renderLevel2(app) {
+      const { dist, cleaved, solved } = state.l2;
+      const r = dist / 100;
+      const x1 = 270 - r * 95;
+      const x2 = x1 + 56 + r * 36;
+      const bw = Math.max(2, 7 - r * 4.5);
+
+      app.innerHTML = `
+        <div class="card anim-pop">
+          <div class="flex-row justify-between mb-2">
+            <span class="tag tag-amber">第 2 关 · 20 分</span>
+            <span class="text-xs font-bold" style="color:var(--text-muted);">
+              ${!cleaved ? '步骤 1/2：诱导极化与异裂' : (!solved ? '步骤 2/2：判断进攻微粒' : '✅ 本关完成')}
+            </span>
+          </div>
+          <h2 class="h2">溴分子的“极化分裂”</h2>
+          <p class="lead mb-4">
+            拖动滑块或点击溴分子靠近富电子苯环，观察 <strong>Br—Br</strong> 如何被诱导极化（δ+ 与 δ-）并异裂为 <strong>Br⁺</strong> 与 <strong>Br⁻</strong>！
+          </p>
+
+          <div class="stage-box mb-4">
+            <svg viewBox="0 0 460 165" style="width:100%;max-width:520px;height:auto;">
+              <polygon points="-20,35 48,72 48,142 -20,178" fill="#1e293b" stroke="#64748b" stroke-width="5"/>
+              <circle cx="48" cy="82" r="36" fill="rgba(45,212,191,0.26)" class="glow-teal"/>
+              <circle cx="48" cy="82" r="21" fill="#0d9488" stroke="#ccfbf1" stroke-width="2.5"/>
+              <text x="48" y="87" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">C2</text>
+              <text x="48" y="42" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="bold">富电子 δ-</text>
+
+              ${!cleaved ? `
+                ${r > 0.35 ? `<text x="122" y="54" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="bold">同性相斥推电子 →</text>` : ''}
+                <g class="svg-btn" onclick="nudgeL2()">
+                  <line x1="${x1}" y1="82" x2="${x2}" y2="82" stroke="#cbd5e1" stroke-width="${bw}" stroke-dasharray="${r > 0.72 ? '6 4' : 'none'}"/>
+                  <circle cx="${x1}" cy="82" r="24" fill="${r > 0.45 ? '#ef4444' : '#f59e0b'}" stroke="#fed7aa" stroke-width="2.5" class="${r > 0.65 ? 'glow-amber' : ''}"/>
+                  <text x="${x1}" y="87" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">Br${r > 0.45 ? 'δ+' : ''}</text>
+                  <circle cx="${x2}" cy="82" r="24" fill="${r > 0.45 ? '#6366f1' : '#f59e0b'}" stroke="#c7d2fe" stroke-width="2.5"/>
+                  <text x="${x2}" y="87" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">Br${r > 0.45 ? 'δ-' : ''}</text>
+                </g>
+              ` : `
+                <g class="anim-pop">
+                  <circle cx="156" cy="82" r="25" fill="#ef4444" stroke="#fecaca" stroke-width="3" class="glow-amber"/>
+                  <text x="156" y="87" text-anchor="middle" fill="#fff" font-size="16" font-weight="900">Br⁺</text>
+                  <text x="156" y="126" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="bold">带正电亲电微粒</text>
+                  <text x="250" y="86" text-anchor="middle" fill="#fde047" font-size="15" font-weight="900">💥 异裂！</text>
+                  <circle cx="346" cy="82" r="25" fill="#6366f1" stroke="#c7d2fe" stroke-width="3"/>
+                  <text x="346" y="87" text-anchor="middle" fill="#fff" font-size="16" font-weight="900">Br⁻</text>
+                  <text x="346" y="126" text-anchor="middle" fill="#c7d2fe" font-size="12" font-weight="bold">带负电溴离子</text>
+                </g>
+              `}
+            </svg>
+
+            ${!cleaved ? `
+              <div style="width:100%;max-width:420px;margin-top:10px;">
+                <div class="flex-row justify-between text-xs mb-2" style="color:#cbd5e1;">
+                  <span>远离苯环</span>
+                  <span>向右拖动或点击溴分子靠近</span>
+                  <span>临界异裂点</span>
+                </div>
+                <input type="range" min="0" max="100" value="${dist}" oninput="setL2Dist(this.value)"/>
+                <div class="text-center mt-3">
+                  <button class="btn btn-amber" ${dist < 88 ? 'disabled' : ''} onclick="cleaveBr()">
+                    ${dist < 88 ? '继续靠近以触发极化异裂...' : '⚡ 触发 Br—Br 异裂 (+10分)'}
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          ${cleaved ? `
+            <div class="info-panel info-panel-indigo anim-pop">
+              <div class="font-bold mb-3" style="color:var(--indigo-dark);">
+                🤔 快速判断（10分）：哪种微粒会受到富电子（δ-）苯环的吸引并发动进攻？
+              </div>
+              <div class="grid-2 grid-2-eq">
+                <button class="opt-btn ${solved ? 'correct' : ''}" ${solved ? 'disabled' : ''} onclick="answerL2('Br+')">
+                  <span style="width:28px;height:28px;border-radius:50%;background:#ef4444;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;">A</span>
+                  <span>带正电的 Br⁺</span>
+                </button>
+                <button class="opt-btn" ${solved ? 'disabled' : ''} onclick="answerL2('Br-')">
+                  <span style="width:28px;height:28px;border-radius:50%;background:#6366f1;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;">B</span>
+                  <span>带负电的 Br⁻</span>
+                </button>
+              </div>
+              ${solved ? `
+                <div class="flex-row justify-between mt-4">
+                  <span class="text-sm font-bold" style="color:var(--teal-dark);">✅ 异性相吸！带正电的 Br⁺ 精准进攻富电子苯环！</span>
+                  <button class="btn btn-primary" onclick="goTo('level3')">进入第 3 关：三步闪电取代 →</button>
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function setL2Dist(v) { state.l2.dist = parseInt(v, 10); render(); }
+    function nudgeL2() {
+      if (state.l2.cleaved) return;
+      soundFX.playClick();
+      state.l2.dist = Math.min(100, state.l2.dist + 35);
+      render();
+    }
+    function cleaveBr() {
+      if (state.l2.cleaved || state.l2.dist < 88) return;
+      soundFX.playCleavage();
+      state.l2.cleaved = true;
+      state.scores.l2_s1 = 10;
+      showToast('💥 Br—Br 成功异裂为 Br⁺ 与 Br⁻！(+10分)', 'success');
+      render();
+    }
+    function answerL2(ans) {
+      if (state.l2.solved) return;
+      if (ans === 'Br+') {
+        soundFX.playSubSuccess();
+        state.l2.solved = true;
+        state.scores.l2_s2 = 10;
+        showToast('🎉 判断正确！Br⁺ 进攻富电子苯环 (+10分)', 'success');
+        render();
+      } else {
+        soundFX.playError();
+        state.scores.l2_pen += 2;
+        showToast('💡 同种电荷相互排斥，再选一次试试 (-2分)', 'warning');
+        updateHeader();
+      }
+    }
+
+    /* =========================================================================
+       ■ 第 3 关（20分）：三步闪电取代
+    ========================================================================= */
+    function renderLevel3(app) {
+      const { doneSites, hbrCount } = state.l3;
+      const done = doneSites.length === 3;
+      const pts = {
+        2: { x: 238, y: 126, hx: 282, hy: 102 },
+        3: { x: 238, y: 204, hx: 282, hy: 228 },
+        4: { x: 170, y: 243, hx: 170, hy: 288 },
+        5: { x: 102, y: 204, hx: 58, hy: 228 },
+        6: { x: 102, y: 126, hx: 58, hy: 102 }
+      };
+
+      const renderNode = (id) => {
+        const p = pts[id];
+        const isTarget = [2, 4, 6].includes(id);
+        const isSub = doneSites.includes(id);
+        return `
+          <g id="l3-c-${id}" class="svg-btn" onclick="clickL3Site(${id})">
+            <line x1="${p.x}" y1="${p.y}" x2="${p.hx}" y2="${p.hy}" stroke="${isSub ? '#f59e0b' : '#94a3b8'}" stroke-width="${isSub ? 5 : 3.5}"/>
+            ${isSub ? `
+              <circle cx="${p.hx}" cy="${p.hy}" r="17" fill="#ea580c" stroke="#fed7aa" stroke-width="2.5"/>
+              <text x="${p.hx}" y="${p.hy + 5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">Br</text>
+            ` : `
+              <circle cx="${p.hx}" cy="${p.hy}" r="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+              <text x="${p.hx}" y="${p.hy + 4}" text-anchor="middle" fill="#334155" font-size="11" font-weight="bold">H</text>
+            `}
+            ${isTarget && !isSub ? `<circle cx="${p.x}" cy="${p.y}" r="23" fill="rgba(45,212,191,0.25)" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="5 3" class="glow-teal"/>` : ''}
+            <circle cx="${p.x}" cy="${p.y}" r="15" fill="${isSub ? '#059669' : (isTarget ? '#0d9488' : '#334155')}" stroke="#cbd5e1" stroke-width="2"/>
+            <text x="${p.x}" y="${p.y + 5}" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">${id}</text>
+          </g>
+        `;
+      };
+
+      app.innerHTML = `
+        <div class="card anim-pop">
+          <div class="flex-row justify-between mb-2">
+            <span class="tag">第 3 关 · 20 分</span>
+            <span class="text-xs font-bold" style="color:var(--text-muted);">取代进度：${doneSites.length} / 3</span>
+          </div>
+          <h2 class="h2">三步闪电取代</h2>
+          <p class="lead mb-4">
+            依次点击 <strong>2、4、6 号活化碳位</strong>：Br⁺ 进攻取代，H⁺ 脱离并与 Br⁻ 结合生成 <strong>HBr</strong>，最终生成 <strong>2,4,6-三溴苯酚</strong>！
+          </p>
+
+          <div class="grid-2">
+            <div class="stage-box">
+              <svg viewBox="0 0 340 310" style="width:100%;max-width:340px;height:auto;">
+                <polygon points="170,87 238,126 238,204 170,243 102,204 102,126"
+                  fill="rgba(30,41,59,0.85)" stroke="#64748b" stroke-width="5.5" stroke-linejoin="round"/>
+                <circle cx="170" cy="165" r="39" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-dasharray="8 5" class="spin-slow"/>
+                <line x1="170" y1="87" x2="170" y2="46" stroke="#2dd4bf" stroke-width="4.5"/>
+                <circle cx="170" cy="87" r="14" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+                <text x="170" y="92" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="bold">1</text>
+                <circle cx="170" cy="36" r="17" fill="#0d9488" stroke="#ccfbf1" stroke-width="2.5"/>
+                <text x="170" y="41" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">O</text>
+                <line x1="187" y1="30" x2="210" y2="23" stroke="#94a3b8" stroke-width="3"/>
+                <circle cx="216" cy="21" r="11" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                <text x="216" y="25" text-anchor="middle" fill="#334155" font-size="10" font-weight="bold">H</text>
+                ${[2, 3, 4, 5, 6].map(renderNode).join('')}
+              </svg>
+              ${done ? `<div class="tag tag-teal mt-2">✨ 2,4,6-三溴苯酚生成完毕！</div>` : `<div class="text-xs mt-2" style="color:#99f6e4;">👆 点击 2、4、6 号碳位触发取代</div>`}
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="info-panel">
+                <div class="font-bold mb-2">🧪 副产物收集瓶（H⁺ + Br⁻ → HBr）</div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  ${Array.from({ length: hbrCount }).map((_, i) => `
+                    <div class="flex-row justify-center anim-pop" style="background:var(--indigo-light);border:1px solid #c7d2fe;border-radius:10px;padding:8px;">
+                      <span style="width:24px;height:24px;border-radius:50%;background:#e2e8f0;color:#1e293b;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;">H</span>
+                      <strong>—</strong>
+                      <span style="width:28px;height:28px;border-radius:50%;background:var(--indigo);color:#fff;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;">Br</span>
+                      <span class="text-xs font-bold" style="color:var(--indigo-dark);">HBr #${i + 1}</span>
+                    </div>
+                  `).join('')}
+                  ${hbrCount === 0 ? `<div class="text-center text-xs" style="padding:20px;border:2px dashed #cbd5e1;border-radius:10px;color:#94a3b8;">等待 HBr 生成...</div>` : ''}
+                </div>
+              </div>
+
+              ${done ? `
+                <div class="info-panel info-panel-teal anim-pop">
+                  <div class="font-bold mb-1" style="color:var(--teal-dark);">🎉 三步取代圆满完成！</div>
+                  <p class="text-sm" style="color:#115e59;">1 分子苯酚消耗 3 分子 Br₂，生成 1 分子 2,4,6-三溴苯酚与 3 分子 HBr。</p>
+                  <button class="btn btn-primary btn-full mt-3" onclick="goTo('level4')">进入第 4 关：虚拟试管与方程式 →</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function clickL3Site(id) {
+      if (state.l3.doneSites.length === 3) return;
+      if ([2, 4, 6].includes(id)) {
+        if (state.l3.doneSites.includes(id)) return;
+        soundFX.playCleavage();
+        setTimeout(() => soundFX.playSubSuccess(), 130);
+        state.l3.doneSites.push(id);
+        state.l3.hbrCount += 1;
+        const pts = state.l3.doneSites.length === 3 ? 6 : 7;
+        state.scores.l3 += pts;
+        showToast(`💥 ${id}号位完成取代！生成 HBr (+${pts}分)`, 'success');
+        render();
+      } else {
+        soundFX.playError();
+        state.scores.l3_pen += 1;
+        const el = document.getElementById('l3-c-' + id);
+        if (el) { el.classList.remove('anim-shake'); void el.offsetWidth; el.classList.add('anim-shake'); }
+        showToast('💡 请点击电子云密度高的 2、4、6 号位 (-1分)', 'warning');
+        updateHeader();
+      }
+    }
+
+    /* =========================================================================
+       ■ 第 4 关（20分）：虚拟试管与方程式拼图
+    ========================================================================= */
+    function renderLevel4(app) {
+      const { drops, blanks, activeBlank, solved } = state.l4;
+      const labDone = drops >= 3;
+
+      const snow = Array.from({ length: drops * 14 }).map((_, i) => {
+        const cx = 62 + ((i * 19) % 56);
+        const cy = 128 + ((i * 13) % 72);
+        return `<circle cx="${cx}" cy="${cy}" r="${2 + (i % 3)}" fill="#ffffff" class="snow-dot" style="--dy:${14 + (i % 24)}px;--dur:${1 + (i % 4) * 0.25}s;"/>`;
+      }).join('');
+
+      const options = [
+        ['1', '2', '3'],
+        ['2,4,6-三溴苯酚↓', '2,4,6-三溴苯酚↑', '一溴苯酚↓'],
+        ['1', '3', '6']
+      ];
+
+      app.innerHTML = `
+        <div class="card anim-pop">
+          <div class="flex-row justify-between mb-2">
+            <span class="tag tag-teal">第 4 关 · 20 分</span>
+            <span class="text-xs font-bold" style="color:var(--text-muted);">
+              ${!labDone ? `步骤 1/2：已滴加 ${drops}/3 滴` : (!solved ? '步骤 2/2：方程式卡片拼图' : '✅ 本关完成')}
+            </span>
+          </div>
+          <h2 class="h2">虚拟试管与方程式拼图</h2>
+          <p class="lead mb-4">
+            点击滴管向苯酚溶液中滴加 <strong>3 次浓溴水</strong>，观察橙棕色瞬间褪去并析出大量白色沉淀，随后点击卡片完成反应方程式！
+          </p>
+
+          <div class="grid-2">
+            <div class="stage-box">
+              <svg viewBox="0 0 180 255" width="170" height="240">
+                <g class="${!labDone ? 'svg-btn' : ''}" onclick="dripL4()">
+                  <path d="M76,12 C76,2 104,2 104,12 L102,36 L78,36 Z" fill="#f59e0b" stroke="#fde68a" stroke-width="2"/>
+                  <rect x="83" y="36" width="14" height="36" fill="#e2e8f0" opacity="0.3" stroke="#94a3b8" stroke-width="1.5"/>
+                  <rect x="85" y="46" width="10" height="24" fill="#ea580c"/>
+                  <polygon points="83,72 97,72 91,90 89,90" fill="#cbd5e1" opacity="0.6"/>
+                </g>
+                <path d="M55,102 L55,210 A35,35 0 0,0 125,210 L125,102" fill="rgba(226,232,240,0.12)" stroke="#94a3b8" stroke-width="3.5"/>
+                <ellipse cx="90" cy="102" rx="35" ry="6" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+                <path d="M57,136 L57,210 A33,33 0 0,0 123,210 L123,136 Z" fill="${drops === 0 ? 'rgba(186,230,253,0.22)' : 'rgba(241,245,249,0.48)'}"/>
+                ${drops > 0 ? `<path d="M59,${218 - drops * 7} Q90,${212 - drops * 8} 121,${218 - drops * 7} L121,214 A31,31 0 0,1 59,214 Z" fill="#ffffff" opacity="0.96"/>` : ''}
+                ${snow}
+              </svg>
+              ${!labDone ? `
+                <button class="btn btn-amber mt-2" onclick="dripL4()">💧 滴加浓溴水 (${drops}/3)</button>
+              ` : `
+                <div class="text-xs text-center mt-2" style="color:#99f6e4;font-weight:700;">
+                  ❄️ 橙棕色褪去，生成大量 2,4,6-三溴苯酚白色沉淀！
+                </div>
+              `}
+            </div>
+
+            <div class="info-panel" style="${!labDone ? 'opacity:0.5;pointer-events:none;' : ''}">
+              <div class="font-bold mb-3">🧩 反应方程式拼图（15分）</div>
+              <div class="eq-bar">
+                <span style="color:var(--indigo-dark);">苯酚</span>
+                <span>+</span>
+                <button class="eq-slot ${blanks[0] ? 'filled' : (activeBlank === 0 ? 'active' : '')}" onclick="pickBlank(0)">${blanks[0] || '?₁'}</button>
+                <span style="color:#d97706;">Br₂</span>
+                <span>→</span>
+                <button class="eq-slot ${blanks[1] ? 'filled' : (activeBlank === 1 ? 'active' : '')}" onclick="pickBlank(1)">${blanks[1] || '?₂'}</button>
+                <span>+</span>
+                <button class="eq-slot ${blanks[2] ? 'filled' : (activeBlank === 2 ? 'active' : '')}" onclick="pickBlank(2)">${blanks[2] || '?₃'}</button>
+                <span style="color:var(--indigo);">HBr</span>
+              </div>
+
+              ${!solved ? `
+                <div class="mt-4">
+                  <div class="text-xs font-bold mb-2" style="color:var(--text-muted);">请为 <strong style="color:var(--indigo-dark);">?${activeBlank + 1}</strong> 选择正确卡片：</div>
+                  <div class="flex-row">
+                    ${options[activeBlank].map(o => `
+                      <button class="btn btn-soft" style="padding:10px 16px;" onclick="fillBlank('${o}')">${o}</button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : `
+                <div class="info-panel info-panel-teal mt-4 anim-pop">
+                  <div class="text-sm font-bold" style="color:var(--teal-dark);">
+                    ✅ 完美配平：苯酚 + 3 Br₂ → 2,4,6-三溴苯酚↓ + 3 HBr
+                  </div>
+                  <button class="btn btn-primary btn-full mt-3" onclick="goTo('level5')">进入第 5 关：机理核心快问快答 →</button>
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function dripL4() {
+      if (state.l4.drops >= 3) return;
+      soundFX.playPrecipitate();
+      state.l4.drops += 1;
+      if (state.l4.drops === 3) {
+        state.scores.l4_s1 = 5;
+        showToast('❄️ 白色沉淀大量析出！请完成右侧方程式拼图 (+5分)', 'success');
+      } else {
+        showToast(`💧 滴加第 ${state.l4.drops} 滴浓溴水，溴水褪色！`, 'info');
+      }
+      render();
+    }
+
+    function pickBlank(i) {
+      if (state.l4.solved || state.l4.blanks[i]) return;
+      soundFX.playClick();
+      state.l4.activeBlank = i;
+      render();
+    }
+
+    function fillBlank(val) {
+      if (state.l4.solved) return;
+      const i = state.l4.activeBlank;
+      const ans = ['3', '2,4,6-三溴苯酚↓', '3'];
+      if (val === ans[i]) {
+        soundFX.playSubSuccess();
+        state.l4.blanks[i] = val;
+        state.scores.l4_s2 += 5;
+        const next = state.l4.blanks.findIndex(x => x === null);
+        if (next === -1) state.l4.solved = true;
+        else state.l4.activeBlank = next;
+        showToast('✅ 卡片正确！(+5分)', 'success');
+        render();
+      } else {
+        soundFX.playError();
+        state.scores.l4_pen += 1;
+        showToast('💡 再核对一下系数与沉淀符号 ↓ 哦 (-1分)', 'warning');
+        updateHeader();
+      }
+    }
+
+    /* =========================================================================
+       ■ 第 5 关（20分）：机理核心快问快答（4 题 × 5 分）
+    ========================================================================= */
+    const L5_QS = [
+      {
+        q: '1. 苯酚能迅速与溴水发生取代反应，最根本的结构原因是？',
+        opts: ['A. 羟基向苯环推电子，显著活化了苯环', 'B. 苯环本身不稳定，极易断裂', 'C. 水分子起到了强催化剂的作用'],
+        ans: 0,
+        exp: '羟基氧原子的孤对电子注入苯环，极大提高了苯环的电子云密度与反应活性。'
+      },
+      {
+        q: '2. 溴原子优先取代苯酚苯环上 2、4、6 号（邻、对位）碳上的氢，原因是？',
+        opts: ['A. 间位碳原子没有连接氢原子', 'B. 羟基推电子使邻、对位电子云密度最高，最易吸引 Br⁺', 'C. 溴原子体积太大只能连在邻对位'],
+        ans: 1,
+        exp: '羟基是邻、对位定位基，重点增加 2、6（邻位）和 4（对位）的电子云密度，优先吸引带正电的 Br⁺。'
+      },
+      {
+        q: '3. 与苯和液溴反应相比，苯酚与浓溴水反应最显著的条件优势是？',
+        opts: ['A. 需要高温高压条件', 'B. 需要加入铁粉作催化剂', 'C. 常温下无需催化剂即可瞬间完成'],
+        ans: 2,
+        exp: '由于羟基对苯环的强活化作用，苯酚与浓溴水在常温、无催化剂条件下就能瞬间完成三溴取代。'
+      },
+      {
+        q: '4. 向苯酚溶液中滴加过量浓溴水，最直观的实验现象是？',
+        opts: ['A. 溶液变蓝并放出气泡', 'B. 溴水褪色并产生大量白色沉淀', 'C. 无明显现象，需加热才反应'],
+        ans: 1,
+        exp: '生成的 2,4,6-三溴苯酚难溶于水，在浓溴水过量时会迅速以白色沉淀形式析出。'
+      }
+    ];
+
+    function renderLevel5(app) {
+      const { idx, answered, choices } = state.l5;
+      const item = L5_QS[idx];
+      const isDone = answered[idx];
+      const pick = choices[idx];
+
+      app.innerHTML = `
+        <div class="card anim-pop">
+          <div class="flex-row justify-between mb-2">
+            <span class="tag">第 5 关 · 20 分</span>
+            <span class="text-xs font-bold" style="color:var(--text-muted);">题目 ${idx + 1} / 4</span>
+          </div>
+          <h2 class="h2">机理核心快问快答</h2>
+
+          <div class="info-panel mt-3">
+            <div style="font-size:16px;font-weight:800;margin-bottom:14px;">${item.q}</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              ${item.opts.map((o, i) => {
+                let cls = '';
+                if (isDone) {
+                  if (i === item.ans) cls = 'correct';
+                  else if (i === pick) cls = 'wrong';
+                }
+                return `<button class="opt-btn ${cls}" ${isDone ? 'disabled' : ''} onclick="answerL5(${i})">${o}</button>`;
+              }).join('')}
+            </div>
+
+            ${isDone ? `
+              <div class="info-panel ${pick === item.ans ? 'info-panel-teal' : 'info-panel-amber'} mt-4 anim-pop">
+                <div class="font-bold text-sm mb-1">${pick === item.ans ? '🎉 回答正确！(+5分)' : '💡 解析提示：'}</div>
+                <div class="text-sm">${item.exp}</div>
+              </div>
+              <div class="mt-4" style="text-align:right;">
+                ${idx < 3 ? `
+                  <button class="btn btn-primary" onclick="nextL5()">下一题 →</button>
+                ` : `
+                  <button class="btn btn-teal" onclick="finishAll()">🏆 查看成绩单并提交</button>
+                `}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerL5(i) {
+      const idx = state.l5.idx;
+      if (state.l5.answered[idx]) return;
+      state.l5.answered[idx] = true;
+      state.l5.choices[idx] = i;
+      if (i === L5_QS[idx].ans) {
+        soundFX.playSubSuccess();
+        state.scores.l5 += 5;
+        showToast('✅ 精准命中！(+5分)', 'success');
+      } else {
+        soundFX.playError();
+        showToast('💡 记住下方的核心解析哦！', 'warning');
+      }
+      render();
+    }
+
+    function nextL5() { soundFX.playClick(); state.l5.idx += 1; render(); }
+
+    function finishAll() {
+      stopTimer();
+      if (state.startTime) state.elapsedSec = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+      soundFX.playVictory();
+      goTo('summary');
+    }
+
+    /* =========================================================================
+       ■ 结算页：QuickForm 提交 + 防重复提交锁 + 备用回执文本复制
+    ========================================================================= */
+    function buildPayload() {
+      const lv = getLevelScores();
+      return {
+        姓名: sanitizeText(state.studentName),
+        学号或班级: sanitizeText(state.studentClassId) || '未填写',
+        课堂码: state.roomCode,
+        总分: getTotalScore(),
+        第1关_羟基活化: lv[0],
+        第2关_溴分子极化: lv[1],
+        第3关_三步取代: lv[2],
+        第4关_实验与方程式: lv[3],
+        第5关_机理问答: lv[4],
+        '通关用时(秒)': state.elapsedSec || 1,
+        提交时间: formatDateTime(new Date())
+      };
+    }
+
+    function copyReceiptText() {
+      soundFX.playClick();
+      const lock = readLock(state.roomCode, state.quickformUrl);
+      const data = lock || buildPayload();
+      const txt = [
+        `【苯酚与溴水的闪电取代·成绩回执】`,
+        `姓名：${data.姓名 || '未填写'}`,
+        `学号/班级：${data.学号或班级}`,
+        `课堂码：${data.课堂码}`,
+        `总分：${data.总分}/100（各关：${data.第1关_羟基活化}/${data.第2关_溴分子极化}/${data.第3关_三步取代}/${data.第4关_实验与方程式}/${data.第5关_机理问答}）`,
+        `用时：${data['通关用时(秒)']}秒 | 时间：${data.提交时间}`
+      ].join('\n');
+      copyTextFallback(txt, '📋 成绩回执文本已复制，可发送给老师备用！');
+    }
+
+    function renderSummary(app) {
+      const total = getTotalScore();
+      const lv = getLevelScores();
+      const names = ['羟基助推', '极化分裂', '三步取代', '实验方程', '机理问答'];
+      const lock = readLock(state.roomCode, state.quickformUrl);
+
+      let badge = '实验探索新星 ⭐⭐⭐';
+      if (total >= 90) badge = '微观机理大师 ⭐⭐⭐⭐⭐';
+      else if (total >= 75) badge = '反应解析达人 ⭐⭐⭐⭐';
+
+      app.innerHTML = `
+        <div class="card text-center anim-pop">
+          <div style="font-size:44px;">🏆</div>
+          <div class="tag mt-2">闯关完成 · 百分制成绩单</div>
+          <div style="font-size:52px;font-weight:900;color:var(--text-main);margin:6px 0;">
+            ${total} <span style="font-size:20px;color:var(--text-muted);">/ 100</span>
+          </div>
+          <div class="flex-row justify-center mb-4">
+            <span class="tag tag-amber" style="font-size:14px;padding:6px 14px;">${badge}</span>
+            <span class="tag" style="font-size:13px;padding:6px 12px;">⏱️ 用时 ${state.elapsedSec} 秒</span>
+          </div>
+
+          <div class="grid-5 mb-4" style="max-width:680px;margin:0 auto 20px;">
+            ${lv.map((s, i) => `
+              <div class="info-panel" style="padding:10px;">
+                <div class="text-xs font-bold" style="color:var(--text-muted);">${names[i]}</div>
+                <div style="font-size:18px;font-weight:900;color:var(--indigo-dark);margin-top:4px;">${s}<span class="text-xs" style="color:#94a3b8;">/20</span></div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div style="max-width:680px;margin:0 auto 22px;">
+            ${lock ? `
+              ${renderReceiptCard(lock)}
+              <div class="mt-3">
+                <button class="btn btn-soft btn-full" disabled>🔒 本设备已提交，请勿重复交卷</button>
+              </div>
+            ` : `
+              <div class="info-panel info-panel-indigo" style="text-align:left;">
+                <div class="font-bold mb-3" style="color:var(--indigo-dark);">📡 提交成绩到课堂（QuickForm）</div>
+                ${!state.quickformUrl ? `
+                  <div class="info-panel info-panel-amber mb-3 text-xs" style="padding:10px 12px;color:#92400e;">
+                    ⚠️ 当前尚未配置 QuickForm 接收接口地址，请联系老师扫码获取带配置参数的课堂二维码，或点击下方按钮复制成绩回执文本。
+                  </div>
+                ` : ''}
+                <div class="grid-3 mb-3">
+                  <div>
+                    <label class="field-label">姓名 *</label>
+                    <input id="qfNameInput" class="input" type="text" maxlength="20" placeholder="请输入真实姓名"
+                      value="${esc(state.studentName)}" oninput="state.studentName = this.value"/>
+                  </div>
+                  <div>
+                    <label class="field-label">学号 / 班级（选填）</label>
+                    <input class="input" type="text" maxlength="24" placeholder="如：3班 18号"
+                      value="${esc(state.studentClassId)}" oninput="state.studentClassId = this.value"/>
+                  </div>
+                  <div>
+                    <label class="field-label">课堂码</label>
+                    <input class="input input-mono" type="text" maxlength="12"
+                      value="${esc(state.roomCode)}" oninput="updateRoomCode(this.value)"/>
+                  </div>
+                </div>
+                <div class="flex-row">
+                  <button id="qfSubmitBtn" class="btn btn-teal" style="flex:2;" ${state.submitting ? 'disabled' : ''} onclick="submitToQuickForm()">
+                    ${state.submitting ? '⏳ 正在提交中…' : '🚀 提交成绩到课堂'}
+                  </button>
+                  <button class="btn btn-soft" style="flex:1;" onclick="copyReceiptText()">
+                    📋 复制成绩回执文本
+                  </button>
+                </div>
+                ${state.lastSubmitError ? `
+                  <div class="text-xs mt-2" style="color:var(--danger);font-weight:700;">
+                    网络超时或提交失败，请点击“提交成绩到课堂”重试，或点击右侧“复制成绩回执文本”备用。
+                  </div>
+                ` : ''}
+              </div>
+            `}
+          </div>
+
+          <button class="btn btn-soft" onclick="replayPractice()">
+            🔁 再练一遍（练习模式，不重复提交）
+          </button>
+        </div>
+      `;
+    }
+
+    function replayPractice() {
+      soundFX.playClick();
+      resetGameData();
+      render();
+    }
+
+    async function submitToQuickForm() {
+      if (state.submitting) return;
+
+      const apiUrl = normalizeQuickFormUrl(state.quickformUrl);
+      if (!apiUrl) {
+        soundFX.playError();
+        showToast('⚠️ 尚未配置 QuickForm 接口地址，请先在教师面板配置或复制回执文本', 'warning');
+        return;
+      }
+
+      if (readLock(state.roomCode, apiUrl)) {
+        showToast('本设备已提交过成绩，请勿重复交卷！', 'warning');
+        render();
+        return;
+      }
+
+      // 清洗姓名与学号/班级
+      const cleanName = sanitizeText(state.studentName);
+      const cleanClassId = sanitizeText(state.studentClassId);
+      state.studentName = cleanName;
+      state.studentClassId = cleanClassId;
+
+      if (!cleanName) {
+        soundFX.playError();
+        showToast('请先填写你的真实姓名！', 'warning');
+        const inp = document.getElementById('qfNameInput');
+        if (inp) inp.focus();
+        return;
+      }
+
+      // 防连点锁
+      state.submitting = true;
+      state.lastSubmitError = false;
+      render();
+
+      const payload = buildPayload();
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (res.ok) {
+          saveLock(state.roomCode, apiUrl, payload);
+          state.submitting = false;
+          soundFX.playVictory();
+          showToast('✅ 成绩提交成功！本设备已自动锁定防重交', 'success');
+          render();
+        } else {
+          throw new Error('HTTP ' + res.status);
+        }
+      } catch (err) {
+        clearTimeout(timeoutId);
+        console.error('QuickForm 提交异常:', err);
+        state.submitting = false;
+        state.lastSubmitError = true;
+        soundFX.playError();
+        showToast('❌ 网络超时或提交失败，请重试或复制成绩回执文本', 'error');
+        render();
+      }
+    }
+
+    /* =========================================================================
+       ■ 教师配置与投屏二维码面板（零外部依赖 HTML5 Canvas 二维码）
+    ========================================================================= */
+    function getStudentLink() {
+      const base = (state.deployBaseUrl || defaultBaseUrl).trim();
+      const sep = base.includes('?') ? '&' : '?';
+      let url = `${base}${sep}room=${encodeURIComponent(state.roomCode)}&role=student`;
+      const normUrl = normalizeQuickFormUrl(state.quickformUrl);
+      // 仅当教师手动修改了非默认接口时才附加参数，使用默认写死接口时保持链接极简短小
+      if (normUrl && normUrl !== DEFAULT_QUICKFORM_URL) {
+        const qfId = extractQuickFormId(normUrl);
+        if (qfId) url += `&qf=${encodeURIComponent(qfId)}`;
+        else url += `&api=${encodeURIComponent(normUrl)}`;
+      }
+      return url;
+    }
+
+    function renderTeacher(app) {
+      const studentUrl = getStudentLink();
+      const lock = readLock(state.roomCode, state.quickformUrl);
+
+      app.innerHTML = `
+        <div class="grid-2 anim-pop">
+          <div class="card">
+            <span class="tag mb-2">📊 教师配置中心（零外部依赖）</span>
+            <h2 class="h2">课堂码与 QuickForm 接口配置</h2>
+
+            <div class="mt-4" style="display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <label class="field-label">部署网址（自动读取当前页面地址，可手动修改）</label>
+                <input class="input" type="text" value="${esc(state.deployBaseUrl)}"
+                  oninput="state.deployBaseUrl = this.value.trim(); refreshTeacherQR();"/>
+              </div>
+
+              <div>
+                <label class="field-label">QuickForm 接口地址或表单 ID（如 y80rz8s1gy 或完整 https://quickform.cn/api/...）</label>
+                <input class="input" type="text" placeholder="请输入表单 ID 或完整接口地址"
+                  value="${esc(state.quickformUrl)}"
+                  oninput="state.quickformUrl = normalizeQuickFormUrl(this.value); refreshTeacherQR();"/>
+              </div>
+
+              <div>
+                <label class="field-label">课堂码（换班级上课时修改此项，即可开启新一轮交卷锁）</label>
+                <input class="input input-mono" type="text" maxlength="12" value="${esc(state.roomCode)}"
+                  oninput="updateTeacherRoom(this.value)"/>
+              </div>
+
+              <div class="flex-row mt-2">
+                <a class="btn btn-primary" href="https://quickform.cn/" target="_blank" rel="noopener noreferrer">
+                  🌐 打开 QuickForm 后台查成绩
+                </a>
+                <button class="btn btn-danger-soft" onclick="teacherResetLocalLock()">
+                  🔓 重置本机测试锁 ${lock ? '(当前已锁)' : '(未锁)'}
+                </button>
+              </div>
+            </div>
+
+            <div class="info-panel info-panel-teal mt-5">
+              <div class="font-bold text-sm mb-1" style="color:var(--teal-dark);">📌 成绩汇总与导出说明</div>
+              <p class="text-xs" style="color:#115e59;line-height:1.7;">
+                • 全班成绩实时汇总与 Excel 导出，请直接在 <strong>QuickForm 官方后台</strong> 查看。<br/>
+                • 提交字段已统一为中文表头（姓名、学号或班级、课堂码、总分、各关小分、用时、提交时间），导出即用。<br/>
+                • 若课前需在本机反复自测提交，点击上方“重置本机测试锁”即可清除本机当前课堂码的锁定状态。
+              </p>
+            </div>
+          </div>
+
+          <div class="card text-center" style="display:flex;flex-direction:column;align-items:center;justify-content:space-between;">
+            <div>
+              <span class="tag tag-teal mb-2">📱 学生专属扫码直达（自动隐藏教师入口）</span>
+              <h3 class="h2">课堂码：<span id="teacherQrRoomTitle" style="font-family:monospace;color:var(--indigo-dark);">${esc(state.roomCode)}</span></h3>
+            </div>
+
+            <div class="qr-frame mt-3 mb-3">
+              <canvas id="teacherQrCanvas" width="204" height="204"></canvas>
+            </div>
+
+            <div style="width:100%;">
+              <div class="text-xs mb-2" style="color:var(--text-muted);word-break:break-all;background:#f8fafc;padding:8px;border-radius:8px;border:1px solid var(--border);" id="studentLinkPreview">
+                ${esc(studentUrl)}
+              </div>
+              <div class="flex-row justify-center mt-3">
+                <button class="btn btn-soft" style="flex:1" onclick="copyStudentLink()">📋 复制学生链接</button>
+                <button class="btn btn-primary" style="flex:1" onclick="openQrZoom()">🔍 全屏放大投屏</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      CanvasQR.drawToCanvas(document.getElementById('teacherQrCanvas'), studentUrl, 204);
+    }
+
+    function updateTeacherRoom(val) {
+      state.roomCode = (val || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 12) || DEFAULT_ROOM_CODE;
+      updateHeader();
+      refreshTeacherQR();
+    }
+
+    function refreshTeacherQR() {
+      const url = getStudentLink();
+      CanvasQR.drawToCanvas(document.getElementById('teacherQrCanvas'), url, 204);
+      const prev = document.getElementById('studentLinkPreview');
+      const title = document.getElementById('teacherQrRoomTitle');
+      if (prev) prev.textContent = url;
+      if (title) title.textContent = state.roomCode;
+    }
+
+    function copyStudentLink() {
+      soundFX.playClick();
+      copyTextFallback(getStudentLink(), '📋 学生专属直达链接已复制！');
+    }
+
+    function openQrZoom() {
+      const url = getStudentLink();
+      document.getElementById('qrZoomRoomCode').textContent = state.roomCode;
+      openModal('qrZoomModal');
+      CanvasQR.drawToCanvas(document.getElementById('qrZoomCanvas'), url, 280);
+    }
+
+    function teacherResetLocalLock() {
+      soundFX.playClick();
+      clearLock(state.roomCode, state.quickformUrl);
+      showToast(`🔓 已重置本机课堂 ${state.roomCode} 的测试锁`, 'info');
+      render();
+    }
+
+    window.onload = function () {
+      render();
+    };
+  </script>
+</body>
+</html>
